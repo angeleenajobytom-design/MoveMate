@@ -1,0 +1,45 @@
+.mm-observation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.mm-observation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mm-observation-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.mm-observation-card__title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mm-observation-card__title-wrap h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.mm-observation-card__region {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cyan-accent);
+  background: rgba(6, 182, 212, 0.12);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+}
+
+.mm-observation-card__desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}

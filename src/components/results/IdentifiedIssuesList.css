@@ -1,0 +1,47 @@
+.mm-issue-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.mm-issue-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.mm-issue-card__title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.mm-issue-card__title-group h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.mm-issue-card__region {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #fcd34d;
+  background: var(--status-warning-bg);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+}
+
+.mm-issue-card__desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.mm-issue-card__freq {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-subtle);
+}
