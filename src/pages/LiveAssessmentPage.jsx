@@ -7,6 +7,7 @@ import { AssessmentControls } from '../components/assessment/AssessmentControls'
 import { AssessmentStatusBar } from '../components/assessment/AssessmentStatusBar';
 import { CameraFeedPlaceholder } from '../components/assessment/CameraFeedPlaceholder';
 import { LiveFeedbackPanel } from '../components/assessment/LiveFeedbackPanel';
+import { SquatAnalysisPanel } from '../components/analysis/SquatAnalysisPanel';
 import { useAssessment } from '../context/useAssessment';
 import './LiveAssessmentPage.css';
 
@@ -30,6 +31,7 @@ export function LiveAssessmentPage({
   repCount: propRepCount,
   activePhase: propActivePhase,
   status: propStatus,
+  analysis = null,
 }) {
   const navigate = useNavigate();
   const {
@@ -112,6 +114,8 @@ export function LiveAssessmentPage({
           status={resolvedStatus}
         />
       </div>
+
+      {analysis && <SquatAnalysisPanel analysis={analysis} />}
     </div>
   );
 }
