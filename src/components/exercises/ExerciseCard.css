@@ -1,0 +1,118 @@
+.mm-exercise-card {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+.mm-exercise-card.is-selected {
+  border-color: var(--blue-hover);
+  background: linear-gradient(160deg, rgba(37, 99, 235, 0.16), var(--bg-surface));
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.45), var(--shadow-md);
+}
+
+.mm-exercise-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mm-exercise-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mm-exercise-card__category {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.mm-exercise-card__selected-icon {
+  color: var(--cyan-accent);
+  display: inline-flex;
+}
+
+.mm-exercise-card__title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.mm-exercise-card__summary {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+}
+
+.mm-exercise-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.35rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(6, 11, 22, 0.55);
+  border: 1px solid var(--border-subtle);
+}
+
+.mm-exercise-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.mm-exercise-card__meta svg {
+  color: var(--blue-bright);
+  flex-shrink: 0;
+}
+
+.mm-exercise-card__focus {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mm-exercise-card__focus-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.mm-exercise-card__focus-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.9rem;
+}
+
+.mm-exercise-card__focus-list li {
+  position: relative;
+  padding-left: 0.95rem;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.mm-exercise-card__focus-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan-accent);
+}
+
+@media (max-width: 640px) {
+  .mm-exercise-card__focus-list {
+    grid-template-columns: 1fr;
+  }
+}

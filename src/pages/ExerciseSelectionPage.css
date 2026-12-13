@@ -1,0 +1,18 @@
+.mm-exercises-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.mm-exercises-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (max-width: 960px) {
+  .mm-exercises-layout {
+    grid-template-columns: 1fr;
+  }
+}

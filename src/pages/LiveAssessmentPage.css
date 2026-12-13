@@ -1,0 +1,18 @@
+.mm-live-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.mm-live-grid__primary {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .mm-live-grid {
+    grid-template-columns: 1fr;
+  }
+}
