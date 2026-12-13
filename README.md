@@ -1,16 +1,82 @@
-# React + Vite
+# MoveMate — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+MoveMate is an AI-powered movement-screening web application that identifies potentially risky movement patterns and provides personalised corrective exercise guidance.
 
-Currently, two official plugins are available:
+It supports two assessment modes:
+- **Live Webcam Assessment** (`/assessment`)
+- **Upload Video Assessment** (`/video-assessment`)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **React 19** + **Vite**
+- **JavaScript (ESM / JSX)**
+- **React Router (`react-router-dom`)**
+- **Modular CSS** with design tokens (`src/styles/tokens.css`, `src/styles/global.css`)
+- **Lucide React (`lucide-react`)**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Project Structure
 
-## Expanding the ESLint configuration
+```text
+src/
+├── components/
+│   ├── common/          # Navbar, Footer, AssessmentModeSwitch, StatusBadge, SectionHeader, EmptyState
+│   ├── home/            # HeroSection, HowItWorksSection
+│   ├── exercises/       # ExerciseCard, ExerciseInstructions
+│   ├── assessment/      # CameraFeedPlaceholder, AssessmentControls, AssessmentStatusBar, LiveFeedbackPanel
+│   ├── video/           # VideoUploadPanel, VideoAnalysisStatusCard
+│   ├── results/         # RepCountCard, JointAngleGrid, ObservationList, IdentifiedIssuesList, RecommendationList
+│   └── progress/        # ProgressChartPlaceholder, AssessmentHistoryList
+├── context/
+│   ├── AssessmentContext.jsx  # Shared React state provider for session & results
+│   └── useAssessment.js       # Context consumer hook
+├── contracts/
+│   └── integrationContracts.js # Shared status enums, upload constraints & JSDoc data shapes
+├── data/
+│   └── exercises.js     # Static Squat Assessment metadata and instructions
+├── services/
+│   └── videoAssessmentApi.js  # Video validation, multipart upload + progress, response normalizer
+├── pages/
+│   ├── HomePage.jsx
+│   ├── ExerciseSelectionPage.jsx
+│   ├── LiveAssessmentPage.jsx
+│   ├── VideoAssessmentPage.jsx
+│   ├── ResultsPage.jsx
+│   └── ProgressPage.jsx
+├── styles/
+│   ├── tokens.css       # Dark navy, white, and blue theme tokens
+│   └── global.css       # Shared layout, card, button, badge, and grid styles
+├── App.jsx              # Route definitions
+└── main.jsx             # App entry point
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Team Integration Contracts
+
+No fake pose landmarks, movement-analysis scores, or recommendations are generated in the frontend. Components consume real data via props, `AssessmentContext`, or the backend API:
+
+- **Live MediaPipe Pose Detection (`CameraFeedPlaceholder` / `LiveAssessmentPage`)**:
+  - Replace directly via `CameraComponent` prop, or attach `videoRef`, `canvasRef`, `overlaySlot`, and `onStreamReady`.
+- **Video Upload Backend API (`src/services/videoAssessmentApi.js`)**:
+  - Sends `multipart/form-data` (`video`, `exercise`, `exerciseType`) to `POST ${VITE_API_BASE_URL}/api/assessments/video` (configurable via `VITE_API_BASE_URL` or the `endpoint` / `onAnalyzeVideo` props on `VideoAssessmentPage`).
+  - Tracks real upload progress (`0–100%`) and normalizes camelCase or snake_case JSON responses (`repCount`, `jointAngles`, `observations`, `identifiedIssues`, `recommendations`, `isIncomplete`, `incompleteReason`).
+- **Results & Progress (`ResultsPage`, `ProgressPage`)**:
+  - Render `repCount`, `jointAngles[]`, `observations[]`, `identifiedIssues[]`, `recommendations[]`, and `assessments[]`.
+
+## Running the Frontend
+
+```bash
+npm install
+npm run dev
+```
+
+Optional environment variable in `.env` for backend integration:
+
+```env
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+Available scripts:
+
+- `npm run dev` — Start Vite development server
+- `npm run build` — Build production bundle into `dist/`
+- `npm run preview` — Preview production build locally
+- `npm run lint` — Run ESLint checks
