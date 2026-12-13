@@ -1,0 +1,57 @@
+.mm-results-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mm-results-block__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mm-results-block__head h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.mm-results-block__count {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.mm-angle-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.mm-angle-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mm-angle-card__label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.mm-angle-card__value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--blue-bright);
+}
+
+.mm-angle-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+}

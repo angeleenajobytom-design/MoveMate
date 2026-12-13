@@ -1,0 +1,195 @@
+.pose-camera,
+.pose-camera * {
+  box-sizing: border-box;
+}
+
+.pose-camera {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: left;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.pose-camera__status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pose-camera__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+}
+
+.pose-camera__badge--ready,
+.pose-camera__badge--cam-active,
+.pose-camera__badge--vis-visible {
+  background-color: #064e3b;
+  color: #a7f3d0;
+  border-color: #059669;
+}
+
+.pose-camera__badge--loading,
+.pose-camera__badge--cam-starting,
+.pose-camera__badge--vis-low_visibility {
+  background-color: #78350f;
+  color: #fde68a;
+  border-color: #d97706;
+}
+
+.pose-camera__badge--error,
+.pose-camera__badge--cam-error,
+.pose-camera__badge--vis-no_person {
+  background-color: #7f1d1d;
+  color: #fecaca;
+  border-color: #dc2626;
+}
+
+.pose-camera__alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.pose-camera__alert--error {
+  background-color: #450a0a;
+  color: #fecaca;
+  border: 1px solid #dc2626;
+}
+
+.pose-camera__stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+}
+
+.pose-camera__video,
+.pose-camera__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pose-camera__canvas {
+  pointer-events: none;
+}
+
+.pose-camera__stage--mirrored .pose-camera__video,
+.pose-camera__stage--mirrored .pose-camera__canvas {
+  transform: scaleX(-1);
+}
+
+.pose-camera__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+  color: #cbd5e1;
+}
+
+.pose-camera__placeholder-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.pose-camera__placeholder-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.pose-camera__visibility-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 0.9rem;
+  transform: translateX(-50%);
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #fde68a;
+  border: 1px solid rgba(217, 119, 6, 0.7);
+  font-size: 0.85rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.pose-camera__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.pose-camera__btn {
+  padding: 0.55rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.pose-camera__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pose-camera__btn--primary {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+.pose-camera__btn--primary:hover:not(:disabled) {
+  background-color: #0369a1;
+}
+
+.pose-camera__btn--danger {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.pose-camera__btn--danger:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+.pose-camera__btn--secondary {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+.pose-camera__btn--secondary:hover:not(:disabled) {
+  background-color: #334155;
+}

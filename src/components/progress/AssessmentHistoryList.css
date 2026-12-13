@@ -1,0 +1,45 @@
+.mm-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.mm-history-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mm-history-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mm-history-item__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mm-history-item__top h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.mm-history-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.mm-history-item__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}

@@ -1,0 +1,173 @@
+.mm-camera-shell {
+  padding: 0.9rem;
+  background: var(--bg-surface);
+}
+
+.mm-camera-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 360px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(37, 99, 235, 0.14), transparent 60%),
+    linear-gradient(180deg, #070d1b 0%, #0b1426 100%);
+  border: 1px solid var(--border-default);
+}
+
+.mm-camera-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.mm-camera-video.is-visible {
+  opacity: 1;
+}
+
+.mm-skeleton-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mm-camera-custom-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.mm-camera-hud {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  right: 0.9rem;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.mm-overlay-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cyan-accent);
+  background: rgba(6, 11, 22, 0.76);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.mm-camera-reticle {
+  position: absolute;
+  inset: 1.5rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mm-reticle-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(56, 189, 248, 0.45);
+  border-style: solid;
+}
+
+.mm-reticle-corner.is-tl {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 6px;
+}
+
+.mm-reticle-corner.is-tr {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+  border-top-right-radius: 6px;
+}
+
+.mm-reticle-corner.is-bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 6px;
+}
+
+.mm-reticle-corner.is-br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 6px;
+}
+
+.mm-camera-placeholder-state {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  padding: 2.75rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.65rem;
+}
+
+.mm-camera-placeholder-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(37, 99, 235, 0.16);
+  color: var(--blue-bright);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.mm-camera-placeholder-state h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.mm-camera-placeholder-state p {
+  max-width: 440px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.mm-camera-contract-tag {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--cyan-accent);
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.24);
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+@media (max-width: 640px) {
+  .mm-camera-viewport {
+    aspect-ratio: 4 / 5;
+    min-height: 300px;
+  }
+}
