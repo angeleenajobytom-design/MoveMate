@@ -1,0 +1,162 @@
+.mm-trend-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mm-trend-chart__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.mm-trend-chart__tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 11, 22, 0.75);
+  border: 1px solid var(--border-subtle);
+}
+
+.mm-trend-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.mm-trend-tab:hover {
+  color: var(--text-primary);
+}
+
+.mm-trend-tab.is-active {
+  background: rgba(37, 99, 235, 0.28);
+  color: var(--text-primary);
+}
+
+.mm-trend-chart__kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.mm-trend-kpi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 11, 22, 0.65);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.mm-trend-kpi strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--text-primary);
+}
+
+.mm-trend-kpi--delta.is-improved {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: var(--status-success-bg);
+}
+
+.mm-trend-kpi--delta.is-improved strong {
+  color: #6ee7b7;
+}
+
+.mm-trend-kpi--delta.is-regressed {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: var(--status-warning-bg);
+}
+
+.mm-trend-kpi--delta.is-regressed strong {
+  color: #fcd34d;
+}
+
+.mm-trend-chart__svg-wrap {
+  position: relative;
+  border-radius: var(--radius-md);
+  background: rgba(6, 11, 22, 0.65);
+  border: 1px solid var(--border-subtle);
+  padding: 0.75rem;
+}
+
+.mm-trend-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.mm-trend-gridline {
+  stroke: rgba(148, 163, 184, 0.14);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+
+.mm-trend-line {
+  fill: none;
+  stroke: var(--cyan-accent);
+  stroke-width: 2.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mm-trend-point {
+  fill: var(--bg-surface);
+  stroke: var(--blue-bright);
+  stroke-width: 2.5;
+  transition: r 150ms ease, stroke 150ms ease;
+  cursor: pointer;
+}
+
+.mm-trend-point.is-focused {
+  fill: var(--cyan-accent);
+  stroke: #ffffff;
+}
+
+.mm-trend-axis-label {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+
+.mm-trend-value-label {
+  fill: var(--text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.mm-trend-tooltip {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(17, 28, 51, 0.9);
+  border: 1px solid var(--border-accent);
+}
+
+.mm-trend-chart__empty {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-default);
+  text-align: center;
+  font-size: 0.88rem;
+}

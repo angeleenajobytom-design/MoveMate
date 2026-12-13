@@ -111,10 +111,14 @@ export const VIDEO_UPLOAD_CONSTRAINTS = {
  * @property {string} id
  * @property {string} title - Exercise or drill name
  * @property {string} targetIssue - Movement pattern addressed
+ * @property {string} [issueExplanation] - Plain-language explanation of the issue
+ * @property {string} [bodyRegion] - Target joint or region
  * @property {string} [dosage] - e.g., "3 sets × 12 reps" or "2 × 30s hold"
  * @property {string} description - How the drill helps
+ * @property {string[]} [instructions] - Short step-by-step instructions
  * @property {string[]} [cues] - Key execution cues
  * @property {'primary' | 'secondary' | 'maintenance'} [priority]
+ * @property {string} [disclaimer] - Non-diagnostic educational screening note
  */
 
 /**
