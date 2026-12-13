@@ -1,6 +1,12 @@
 import { useCallback, useMemo, useState } from 'react';
 import { ASSESSMENT_STATUS } from '../contracts/integrationContracts';
 import { EXERCISES, getExerciseById } from '../data/exercises';
+import {
+  clearStoredAssessments,
+  loadStoredAssessments,
+  saveStoredAssessments,
+} from '../utils/assessmentStorage';
+import { enrichAssessmentResult } from '../utils/recommendationEngine';
 import { AssessmentContext } from './useAssessment';
 
 /**
@@ -18,8 +24,12 @@ export function AssessmentProvider({ children }) {
     repCount: null,
     activePhase: null,
   });
-  const [latestResult, setLatestResult] = useState(null);
-  const [assessmentHistory, setAssessmentHistory] = useState([]);
+  const [assessmentHistory, setAssessmentHistory] = useState(() =>
+    loadStoredAssessments()
+  );
+  const [latestResult, setLatestResult] = useState(
+    () => loadStoredAssessments()[0] ?? null
+  );
 
   const selectedExercise = useMemo(
     () => getExerciseById(selectedExerciseId),
@@ -49,11 +59,29 @@ export function AssessmentProvider({ children }) {
     setLiveFeedback((prev) => [item, ...prev].slice(0, 25));
   }, []);
 
-  const submitAssessmentResult = useCallback((result) => {
-    if (!result) return;
-    setLatestResult(result);
-    setAssessmentHistory((prev) => [result, ...prev]);
-    setAssessmentStatus(ASSESSMENT_STATUS.COMPLETED);
+  const submitAssessmentResult = useCallback(
+    (result) => {
+      if (!result) return;
+      const enriched = enrichAssessmentResult(result, {
+        exerciseId: selectedExerciseId,
+      });
+      if (!enriched) return;
+
+      setLatestResult(enriched);
+      setAssessmentHistory((prev) => {
+        const next = [enriched, ...prev.filter((item) => item.id !== enriched.id)];
+        saveStoredAssessments(next);
+        return next;
+      });
+      setAssessmentStatus(ASSESSMENT_STATUS.COMPLETED);
+    },
+    [selectedExerciseId]
+  );
+
+  const clearAssessmentHistory = useCallback(() => {
+    clearStoredAssessments();
+    setAssessmentHistory([]);
+    setLatestResult(null);
   }, []);
 
   const value = useMemo(
@@ -76,6 +104,7 @@ export function AssessmentProvider({ children }) {
       assessmentHistory,
       setAssessmentHistory,
       submitAssessmentResult,
+      clearAssessmentHistory,
       startAssessment,
       stopAssessment,
       resetAssessment,
@@ -91,6 +120,7 @@ export function AssessmentProvider({ children }) {
       latestResult,
       assessmentHistory,
       submitAssessmentResult,
+      clearAssessmentHistory,
       startAssessment,
       stopAssessment,
       resetAssessment,

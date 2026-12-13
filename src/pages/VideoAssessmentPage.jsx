@@ -15,6 +15,7 @@ import { AssessmentModeSwitch } from '../components/common/AssessmentModeSwitch'
 import { SectionHeader } from '../components/common/SectionHeader';
 import { VideoUploadPanel } from '../components/video/VideoUploadPanel';
 import { VideoAnalysisStatusCard } from '../components/video/VideoAnalysisStatusCard';
+import { AssessmentSummaryBanner } from '../components/results/AssessmentSummaryBanner';
 import { RepCountCard } from '../components/results/RepCountCard';
 import { JointAngleGrid } from '../components/results/JointAngleGrid';
 import { ObservationList } from '../components/results/ObservationList';
@@ -243,6 +244,16 @@ export function VideoAssessmentPage({
               <ArrowRight size={15} />
             </Link>
           </div>
+
+          <AssessmentSummaryBanner
+            exerciseName={analysisResult.exerciseName}
+            mode={analysisResult.mode}
+            repCount={analysisResult.repCount}
+            overallScore={analysisResult.overallScore}
+            identifiedIssues={analysisResult.identifiedIssues}
+            recommendations={analysisResult.recommendations}
+            summary={analysisResult.summary}
+          />
 
           <RepCountCard
             repCount={analysisResult.repCount}

@@ -4,6 +4,7 @@ import {
   VIDEO_UPLOAD_CONSTRAINTS,
 } from '../contracts/integrationContracts';
 import { getExerciseById } from '../data/exercises';
+import { enrichAssessmentResult } from '../utils/recommendationEngine';
 
 export const DEFAULT_VIDEO_ANALYSIS_ENDPOINT = '/api/assessments/video';
 
@@ -128,28 +129,31 @@ export function normalizeVideoAnalysisResponse(rawData, exerciseId = 'squat') {
       ? 'The backend returned a response without pose or biomechanical metrics. Verify the person is fully visible in the video and all analysis modules are running.'
       : '');
 
-  return {
-    id: payload.id || `video-${Date.now()}`,
-    mode: ASSESSMENT_MODE.VIDEO_UPLOAD,
-    exerciseId: exercise.id,
-    exerciseName: payload.exerciseName || payload.exercise_name || exercise.name,
-    completedAt:
-      payload.completedAt ||
-      payload.completed_at ||
-      new Date().toLocaleString([], {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-      }),
-    repCount,
-    overallScore,
-    summary: payload.summary || '',
-    isIncomplete,
-    incompleteReason,
-    observations,
-    jointAngles,
-    identifiedIssues,
-    recommendations,
-  };
+  return enrichAssessmentResult(
+    {
+      id: payload.id || `video-${Date.now()}`,
+      mode: ASSESSMENT_MODE.VIDEO_UPLOAD,
+      exerciseId: exercise.id,
+      exerciseName: payload.exerciseName || payload.exercise_name || exercise.name,
+      completedAt:
+        payload.completedAt ||
+        payload.completed_at ||
+        new Date().toLocaleString([], {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        }),
+      repCount,
+      overallScore,
+      summary: payload.summary || '',
+      isIncomplete,
+      incompleteReason,
+      observations,
+      jointAngles,
+      identifiedIssues,
+      recommendations,
+    },
+    { exerciseId: exercise.id, mode: ASSESSMENT_MODE.VIDEO_UPLOAD }
+  );
 }
 
 /**
