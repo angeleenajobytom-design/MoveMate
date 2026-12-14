@@ -27,6 +27,8 @@ export function CameraFeedPlaceholder({
   enableWebcamPreview = true,
   onStreamReady,
   onCameraError,
+  onLandmarks,
+  onStatusChange,
 }) {
   const internalVideoRef = useRef(null);
   const internalCanvasRef = useRef(null);
@@ -117,17 +119,16 @@ export function CameraFeedPlaceholder({
     : streamStatus.error;
 
   // Allow direct drop-in replacement by the MediaPipe team
-  if (CameraComponent) {
-    return (
-      <div className="mm-camera-shell mm-card">
-        <CameraComponent
-          status={status}
-          videoRef={videoRef}
-          canvasRef={canvasRef}
-        />
-      </div>
-    );
-  }
+if (CameraComponent) {
+  return (
+    <div className="mm-camera-shell mm-card">
+      <CameraComponent
+        onLandmarks={onLandmarks}
+        onStatusChange={onStatusChange}
+      />
+    </div>
+  );
+}
 
   return (
     <div className="mm-camera-shell mm-card" data-testid="camera-feed-placeholder">

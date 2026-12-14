@@ -1,3 +1,4 @@
+import PoseVideo from '../components/PoseVideo';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, ArrowRight, CheckCircle2, ClipboardCheck } from 'lucide-react';
@@ -156,6 +157,9 @@ export function VideoAssessmentPage({
             onRemoveFile={handleRemoveFile}
             disabled={isBusy}
           />
+          {selectedFile && (
+            <PoseVideo file={selectedFile} />
+          )}
 
           <VideoAnalysisStatusCard
             hasFile={Boolean(selectedFile)}

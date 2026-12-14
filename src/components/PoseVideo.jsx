@@ -52,6 +52,7 @@ function getVideoVisibilityHint(visibilityState) {
  * }
  */
 export default function PoseVideo({
+  file = null,
   onLandmarks,
   onStatusChange,
   showStatus = true,
@@ -383,6 +384,17 @@ export default function PoseVideo({
     },
     [revokeCurrentObjectUrl, stopDetectionLoop],
   )
+    useEffect(() => {
+    if (file) {
+      handleFileChange({
+        target: {
+          files: [file],
+        },
+      })
+    } else {
+      clearUploadedVideo()
+    }
+  }, [file, handleFileChange, clearUploadedVideo])
 
   const handleLoadedMetadata = useCallback(() => {
     const video = videoRef.current
@@ -499,6 +511,7 @@ export default function PoseVideo({
         </div>
       )}
 
+      {!file && (
       <div className="pose-video__upload-bar">
         <label htmlFor={fileInputId} className="pose-video__file-label">
           Upload Video (MP4 / WebM)
@@ -528,6 +541,7 @@ export default function PoseVideo({
           </button>
         )}
       </div>
+      )}
 
       {modelError && (
         <div className="pose-video__alert pose-video__alert--error" role="alert">

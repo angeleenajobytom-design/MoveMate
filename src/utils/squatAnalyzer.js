@@ -64,6 +64,8 @@ function createEmptyRepAccumulator(startTimestamp, startFrameIndex) {
     minHipAngle: Infinity,
     minLeftKneeAngle: Infinity,
     minRightKneeAngle: Infinity,
+    minLeftHipAngle: Infinity,
+minRightHipAngle: Infinity,
     maxTrunkLeanAngle: -Infinity,
     maxHipKneeDepthDelta: -Infinity,
     minKneeToAnkleRatio: Infinity,
@@ -551,6 +553,18 @@ export function createSquatAnalyzer(userOptions = {}) {
           : null,
       minKneeAngle: minKnee,
       minHipAngle: minHip,
+      minLeftKneeAngle: Number.isFinite(activeRep.minLeftKneeAngle)
+  ? roundTo(activeRep.minLeftKneeAngle, 1)
+  : null,
+minRightKneeAngle: Number.isFinite(activeRep.minRightKneeAngle)
+  ? roundTo(activeRep.minRightKneeAngle, 1)
+  : null,
+minLeftHipAngle: Number.isFinite(activeRep.minLeftHipAngle)
+  ? roundTo(activeRep.minLeftHipAngle, 1)
+  : null,
+minRightHipAngle: Number.isFinite(activeRep.minRightHipAngle)
+  ? roundTo(activeRep.minRightHipAngle, 1)
+  : null,
       maxTrunkLeanAngle: maxTrunkLean,
       minKneeToAnkleRatio: Number.isFinite(activeRep.minKneeToAnkleRatio)
         ? roundTo(activeRep.minKneeToAnkleRatio, 3)
@@ -586,8 +600,8 @@ export function createSquatAnalyzer(userOptions = {}) {
       currentPhase,
       phaseLabel: SQUAT_PHASE_LABELS[currentPhase] || 'Unknown Phase',
       kneeAngles: {
-        left: latestKinematics.kneeAngles.left,
-        right: latestKinematics.kneeAngles.right,
+        left: lastCompletedRep?.minLeftKneeAngle ?? latestKinematics.kneeAngles.left,
+right: lastCompletedRep?.minRightKneeAngle ?? latestKinematics.kneeAngles.right,
         average: latestKinematics.kneeAngles.average,
         smoothed: smoothedKneeAngle !== null ? roundTo(smoothedKneeAngle, 1) : null,
         minThisRep:
@@ -598,8 +612,8 @@ export function createSquatAnalyzer(userOptions = {}) {
         unit: '°',
       },
       hipAngles: {
-        left: latestKinematics.hipAngles.left,
-        right: latestKinematics.hipAngles.right,
+        left: lastCompletedRep?.minLeftHipAngle ?? latestKinematics.hipAngles.left,
+right: lastCompletedRep?.minRightHipAngle ?? latestKinematics.hipAngles.right,
         average: latestKinematics.hipAngles.average,
         smoothed: smoothedHipAngle !== null ? roundTo(smoothedHipAngle, 1) : null,
         minThisRep:
@@ -727,6 +741,19 @@ export function createSquatAnalyzer(userOptions = {}) {
           kinematics.kneeAngles.right,
         )
       }
+      if (kinematics.hipAngles.left !== null) {
+  activeRep.minLeftHipAngle = Math.min(
+    activeRep.minLeftHipAngle,
+    kinematics.hipAngles.left,
+  )
+}
+
+if (kinematics.hipAngles.right !== null) {
+  activeRep.minRightHipAngle = Math.min(
+    activeRep.minRightHipAngle,
+    kinematics.hipAngles.right,
+  )
+}
       if (kinematics.hipKneeDepthDelta !== null) {
         activeRep.maxHipKneeDepthDelta = Math.max(
           activeRep.maxHipKneeDepthDelta,

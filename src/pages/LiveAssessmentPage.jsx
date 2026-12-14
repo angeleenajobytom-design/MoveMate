@@ -9,6 +9,7 @@ import { CameraFeedPlaceholder } from '../components/assessment/CameraFeedPlaceh
 import { LiveFeedbackPanel } from '../components/assessment/LiveFeedbackPanel';
 import { SquatAnalysisPanel } from '../components/analysis/SquatAnalysisPanel';
 import { useAssessment } from '../context/useAssessment';
+import { useSquatAnalysis } from '../hooks/useSquatAnalysis';
 import './LiveAssessmentPage.css';
 
 /**
@@ -19,51 +20,73 @@ import './LiveAssessmentPage.css';
  * `onStopAssessment`, `feedbackItems`, `repCount`, `activePhase`, `status`)
  * and defaults to `AssessmentContext` when rendered via the router.
  */
-export function LiveAssessmentPage({
-  CameraComponent = null,
-  videoRef = null,
-  canvasRef = null,
-  overlaySlot = null,
-  onStreamReady,
-  onStartAssessment,
-  onStopAssessment,
-  feedbackItems: propFeedbackItems,
-  repCount: propRepCount,
-  activePhase: propActivePhase,
-  status: propStatus,
-  analysis = null,
-}) {
+export function LiveAssessmentPage({ CameraComponent = null, videoRef = null, canvasRef = null, overlaySlot = null, onStreamReady, onStartAssessment, onStopAssessment, feedbackItems: propFeedbackItems, repCount: propRepCount, activePhase: propActivePhase, status: propStatus }) {
   const navigate = useNavigate();
-  const {
-    selectedExercise,
-    assessmentStatus,
-    statusMessage,
-    setStatusMessage,
-    liveFeedback,
-    liveMetrics,
-    startAssessment,
-    stopAssessment,
-    resetAssessment,
-  } = useAssessment();
+ const {
+  selectedExercise,
+  assessmentStatus,
+  statusMessage,
+  setStatusMessage,
+  liveFeedback,
+  liveMetrics,
+  startAssessment,
+  stopAssessment,
+  resetAssessment,
+  setLiveMetrics,
+  pushLiveFeedback,
+  submitAssessmentResult,
+} = useAssessment();
+
+const {
+  analysis,
+  liveFeedback: squatFeedback,
+  onLandmarks,
+  resetAnalysis,
+  getIntegrationResult,
+} = useSquatAnalysis();
+const handleLandmarks = (payload) => {
+  const nextAnalysis = onLandmarks(payload);
+
+  setLiveMetrics({
+    repCount: nextAnalysis.repCount,
+    activePhase: nextAnalysis.phaseLabel,
+  });
+};
+
+const handleCameraStatus = (cameraInfo) => {
+  if (cameraInfo.cameraError) {
+    setStatusMessage(cameraInfo.cameraError);
+  }
+};
 
   const resolvedStatus = propStatus ?? assessmentStatus;
-  const resolvedFeedback = propFeedbackItems ?? liveFeedback;
+  const resolvedFeedback = propFeedbackItems ?? squatFeedback;
   const resolvedRepCount = propRepCount ?? liveMetrics.repCount;
   const resolvedPhase = propActivePhase ?? liveMetrics.activePhase;
 
   const handleStart = () => {
-    startAssessment();
-    onStartAssessment?.(selectedExercise);
-  };
+  resetAnalysis();
+  startAssessment();
+  onStartAssessment?.(selectedExercise);
+};
 
-  const handleStop = () => {
-    stopAssessment();
-    onStopAssessment?.(selectedExercise);
-  };
+const handleStop = () => {
+  stopAssessment();
 
-  const handleReset = () => {
-    resetAssessment();
-  };
+  const result = getIntegrationResult({
+    mode: ASSESSMENT_MODE.LIVE_WEBCAM,
+  });
+
+  console.log('FINAL WEBCAM RESULT:', result);
+
+  submitAssessmentResult(result);
+  onStopAssessment?.(selectedExercise);
+};
+
+const handleReset = () => {
+  resetAnalysis();
+  resetAssessment();
+};
 
   return (
     <div className="container page-stack">
@@ -91,14 +114,16 @@ export function LiveAssessmentPage({
       <div className="mm-live-grid">
         <div className="mm-live-grid__primary">
           <CameraFeedPlaceholder
-            status={resolvedStatus}
-            CameraComponent={CameraComponent}
-            videoRef={videoRef}
-            canvasRef={canvasRef}
-            overlaySlot={overlaySlot}
-            onStreamReady={onStreamReady}
-            onCameraError={setStatusMessage}
-          />
+  status={resolvedStatus}
+  CameraComponent={CameraComponent}
+  onLandmarks={handleLandmarks}
+  onStatusChange={handleCameraStatus}
+  videoRef={videoRef}
+  canvasRef={canvasRef}
+  overlaySlot={overlaySlot}
+  onStreamReady={onStreamReady}
+  onCameraError={setStatusMessage}
+/>
 
           <AssessmentControls
             status={resolvedStatus}
