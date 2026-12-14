@@ -6,7 +6,7 @@ import {
 import { getExerciseById } from '../data/exercises';
 import { enrichAssessmentResult } from '../utils/recommendationEngine';
 
-export const DEFAULT_VIDEO_ANALYSIS_ENDPOINT = '/api/assessments/video';
+export const DEFAULT_VIDEO_ANALYSIS_ENDPOINT = '/upload-video';
 
 export function getApiBaseUrl() {
   return (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
@@ -175,7 +175,7 @@ export function uploadAndAnalyzeVideo({
 }) {
   const url = `${getApiBaseUrl()}${endpoint}`;
   const formData = new FormData();
-  formData.append('video', file);
+  formData.append('file', file);
   formData.append('exercise', exerciseId);
   formData.append('exerciseType', exerciseId);
 

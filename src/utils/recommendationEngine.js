@@ -272,11 +272,17 @@ export function buildOverallAssessmentSummary(analysisResult, recommendations = 
  * adapts Member 3's output, selects personalised corrective recommendations,
  * and builds the overall assessment summary.
  */
+
 export function enrichAssessmentResult(rawResult, fallback = {}) {
   const normalized = adaptMovementAnalysisResult(rawResult, fallback);
   if (!normalized) return null;
 
-  const recommendations = selectCorrectiveRecommendations(normalized);
+  const recommendations =
+    Array.isArray(normalized.recommendations) &&
+    normalized.recommendations.length > 0
+      ? normalized.recommendations.map(normalizeIncomingRecommendation)
+      : selectCorrectiveRecommendations(normalized);
+
   const summary = buildOverallAssessmentSummary(normalized, recommendations);
 
   return {
