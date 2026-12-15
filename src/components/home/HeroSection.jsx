@@ -5,6 +5,7 @@ import {
   ShieldCheck,
   Sparkles,
   UploadCloud,
+  Users,
 } from 'lucide-react';
 import './HeroSection.css';
 
@@ -14,18 +15,19 @@ export function HeroSection() {
       <div className="mm-hero__content">
         <span className="mm-hero__pill">
           <Sparkles size={14} />
-          <span>AI-Powered Movement Screening</span>
+          <span>AI-Powered Movement-Risk Screening</span>
         </span>
 
         <h1 className="mm-hero__title">
-          Detect Risky Movement Patterns{' '}
+          Catch Risky Movement Patterns{' '}
           <span className="mm-hero__highlight">Before Injury Happens.</span>
         </h1>
 
         <p className="mm-hero__subtitle">
-          MoveMate turns a standard webcam into an intelligent movement screen.
-          Track real-time joint kinematics, uncover biomechanical asymmetries,
-          and receive personalised corrective exercise guidance in minutes.
+          Record your exercise with a phone camera or webcam for AI-powered pose
+          and movement analysis. Spot potential movement risks early and get
+          understandable feedback with practical corrective exercise guidance—built
+          for students, athletes, gym-goers, and physiotherapists.
         </p>
 
         <div className="mm-hero__cta">
@@ -35,50 +37,54 @@ export function HeroSection() {
           </Link>
           <Link to="/video-assessment" className="mm-btn mm-btn--secondary mm-btn--lg">
             <UploadCloud size={18} />
-            <span>Upload Exercise Video</span>
+            <span>Upload Phone or Webcam Video</span>
           </Link>
         </div>
 
         <div className="mm-hero__pillars">
           <div className="mm-hero__pillar">
             <ScanLine size={16} />
-            <span>Real-time pose landmark ready</span>
+            <span>Phone camera &amp; webcam ready</span>
           </div>
           <div className="mm-hero__pillar">
             <ShieldCheck size={16} />
-            <span>Corrective exercise guidance</span>
+            <span>Actionable corrective guidance</span>
+          </div>
+          <div className="mm-hero__pillar">
+            <Users size={16} />
+            <span>For students, athletes, gym-goers &amp; physios</span>
           </div>
         </div>
       </div>
 
       <div className="mm-hero__visual mm-card mm-card--elevated" aria-label="MoveMate screening pipeline overview">
         <div className="mm-pipeline-card__header">
-          <span className="mm-pipeline-card__title">Screening Pipeline</span>
-          <span className="mm-badge mm-badge--info">Squat Screen Ready</span>
+          <span className="mm-pipeline-card__title">Early Screening Pipeline</span>
+          <span className="mm-badge mm-badge--info">4 Exercises Ready</span>
         </div>
 
         <div className="mm-pipeline-stages">
           <div className="mm-pipeline-stage">
             <span className="mm-pipeline-stage__index">01</span>
             <div>
-              <h3>MediaPipe Pose Capture</h3>
-              <p>33-point full-body landmark tracking overlaid on live webcam video.</p>
+              <h3>Phone Camera or Webcam Capture</h3>
+              <p>Record live on a webcam or upload a clip filmed on your phone—no wearables needed.</p>
             </div>
           </div>
 
           <div className="mm-pipeline-stage">
             <span className="mm-pipeline-stage__index">02</span>
             <div>
-              <h3>Joint-Angle &amp; Form Analysis</h3>
-              <p>Evaluates knee alignment, squat depth, trunk angle, and rep cadence.</p>
+              <h3>AI Pose &amp; Movement-Risk Analysis</h3>
+              <p>Tracks Squat, Bicep Curl, Lunge, and Push-Up mechanics to spot alignment, depth, posture, and control risks.</p>
             </div>
           </div>
 
           <div className="mm-pipeline-stage">
             <span className="mm-pipeline-stage__index">03</span>
             <div>
-              <h3>Corrective Recommendations</h3>
-              <p>Translates detected risk patterns into targeted mobility and stability drills.</p>
+              <h3>Clear Feedback &amp; Corrective Drills</h3>
+              <p>Explains why flagged patterns matter and pairs them with easy-to-follow sets, reps, and form cues.</p>
             </div>
           </div>
         </div>

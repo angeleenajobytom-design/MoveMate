@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Info } from 'lucide-react';
+import { SAFETY_DISCLAIMER } from '../data/correctiveExercises';
 import { ASSESSMENT_MODE } from '../contracts/integrationContracts';
 import { AssessmentModeSwitch } from '../components/common/AssessmentModeSwitch';
 import { SectionHeader } from '../components/common/SectionHeader';
@@ -8,8 +9,15 @@ import { AssessmentStatusBar } from '../components/assessment/AssessmentStatusBa
 import { CameraFeedPlaceholder } from '../components/assessment/CameraFeedPlaceholder';
 import { LiveFeedbackPanel } from '../components/assessment/LiveFeedbackPanel';
 import { SquatAnalysisPanel } from '../components/analysis/SquatAnalysisPanel';
+import { BicepCurlAnalysisPanel } from '../components/analysis/BicepCurlAnalysisPanel';
+import { LungeAnalysisPanel } from '../components/analysis/LungeAnalysisPanel';
+import { PushUpAnalysisPanel } from '../components/analysis/PushUpAnalysisPanel';
+import PoseCamera from '../components/PoseCamera';
 import { useAssessment } from '../context/useAssessment';
 import { useSquatAnalysis } from '../hooks/useSquatAnalysis';
+import { useBicepCurlAnalysis } from '../hooks/useBicepCurlAnalysis';
+import { useLungeAnalysis } from '../hooks/useLungeAnalysis';
+import { usePushUpAnalysis } from '../hooks/usePushUpAnalysis';
 import './LiveAssessmentPage.css';
 
 /**
@@ -20,22 +28,24 @@ import './LiveAssessmentPage.css';
  * `onStopAssessment`, `feedbackItems`, `repCount`, `activePhase`, `status`)
  * and defaults to `AssessmentContext` when rendered via the router.
  */
-export function LiveAssessmentPage({ CameraComponent = null, videoRef = null, canvasRef = null, overlaySlot = null, onStreamReady, onStartAssessment, onStopAssessment, feedbackItems: propFeedbackItems, repCount: propRepCount, activePhase: propActivePhase, status: propStatus }) {
+export function LiveAssessmentPage({ CameraComponent = PoseCamera, videoRef = null, canvasRef = null, overlaySlot = null, onStreamReady, onStartAssessment, onStopAssessment, feedbackItems: propFeedbackItems, repCount: propRepCount, activePhase: propActivePhase, status: propStatus }) {
   const navigate = useNavigate();
  const {
   selectedExercise,
   assessmentStatus,
   statusMessage,
   setStatusMessage,
-  liveFeedback,
   liveMetrics,
   startAssessment,
   stopAssessment,
   resetAssessment,
   setLiveMetrics,
-  pushLiveFeedback,
   submitAssessmentResult,
 } = useAssessment();
+
+const isBicepCurl = selectedExercise.id === 'bicep_curl';
+const isLunge = selectedExercise.id === 'lunge';
+const isPushUp = selectedExercise.id === 'push_up';
 
 const {
   analysis,
@@ -44,8 +54,54 @@ const {
   resetAnalysis,
   getIntegrationResult,
 } = useSquatAnalysis();
+
+const {
+  analysis: bicepCurlAnalysis,
+  liveFeedback: bicepCurlFeedback,
+  onLandmarks: onBicepCurlLandmarks,
+  resetAnalysis: resetBicepCurlAnalysis,
+  getIntegrationResult: getBicepCurlIntegrationResult,
+} = useBicepCurlAnalysis();
+
+const {
+  analysis: lungeAnalysis,
+  liveFeedback: lungeFeedback,
+  onLandmarks: onLungeLandmarks,
+  resetAnalysis: resetLungeAnalysis,
+  getIntegrationResult: getLungeIntegrationResult,
+} = useLungeAnalysis();
+
+const {
+  analysis: pushUpAnalysis,
+  liveFeedback: pushUpFeedback,
+  onLandmarks: onPushUpLandmarks,
+  resetAnalysis: resetPushUpAnalysis,
+  getIntegrationResult: getPushUpIntegrationResult,
+} = usePushUpAnalysis();
+
+const activeAnalysis = isBicepCurl
+  ? bicepCurlAnalysis
+  : isLunge
+  ? lungeAnalysis
+  : isPushUp
+  ? pushUpAnalysis
+  : analysis;
+const activeFeedback = isBicepCurl
+  ? bicepCurlFeedback
+  : isLunge
+  ? lungeFeedback
+  : isPushUp
+  ? pushUpFeedback
+  : squatFeedback;
+
 const handleLandmarks = (payload) => {
-  const nextAnalysis = onLandmarks(payload);
+  const nextAnalysis = isBicepCurl
+    ? onBicepCurlLandmarks(payload)
+    : isLunge
+    ? onLungeLandmarks(payload)
+    : isPushUp
+    ? onPushUpLandmarks(payload)
+    : onLandmarks(payload);
 
   setLiveMetrics({
     repCount: nextAnalysis.repCount,
@@ -60,12 +116,15 @@ const handleCameraStatus = (cameraInfo) => {
 };
 
   const resolvedStatus = propStatus ?? assessmentStatus;
-  const resolvedFeedback = propFeedbackItems ?? squatFeedback;
+  const resolvedFeedback = propFeedbackItems ?? activeFeedback;
   const resolvedRepCount = propRepCount ?? liveMetrics.repCount;
   const resolvedPhase = propActivePhase ?? liveMetrics.activePhase;
 
   const handleStart = () => {
   resetAnalysis();
+  resetBicepCurlAnalysis();
+  resetLungeAnalysis();
+  resetPushUpAnalysis();
   startAssessment();
   onStartAssessment?.(selectedExercise);
 };
@@ -73,9 +132,15 @@ const handleCameraStatus = (cameraInfo) => {
 const handleStop = () => {
   stopAssessment();
 
-  const result = getIntegrationResult({
-    mode: ASSESSMENT_MODE.LIVE_WEBCAM,
-  });
+  const result = isBicepCurl
+    ? getBicepCurlIntegrationResult({ mode: ASSESSMENT_MODE.LIVE_WEBCAM })
+    : isLunge
+    ? getLungeIntegrationResult({ mode: ASSESSMENT_MODE.LIVE_WEBCAM })
+    : isPushUp
+    ? getPushUpIntegrationResult({ mode: ASSESSMENT_MODE.LIVE_WEBCAM })
+    : getIntegrationResult({
+        mode: ASSESSMENT_MODE.LIVE_WEBCAM,
+      });
 
   console.log('FINAL WEBCAM RESULT:', result);
 
@@ -85,6 +150,9 @@ const handleStop = () => {
 
 const handleReset = () => {
   resetAnalysis();
+  resetBicepCurlAnalysis();
+  resetLungeAnalysis();
+  resetPushUpAnalysis();
   resetAssessment();
 };
 
@@ -140,7 +208,18 @@ const handleReset = () => {
         />
       </div>
 
-      {analysis && <SquatAnalysisPanel analysis={analysis} />}
+      {isBicepCurl
+        ? activeAnalysis && <BicepCurlAnalysisPanel analysis={activeAnalysis} />
+        : isLunge
+        ? activeAnalysis && <LungeAnalysisPanel analysis={activeAnalysis} />
+        : isPushUp
+        ? activeAnalysis && <PushUpAnalysisPanel analysis={activeAnalysis} />
+        : activeAnalysis && <SquatAnalysisPanel analysis={activeAnalysis} />}
+
+      <p className="mm-live-disclaimer" role="note">
+        <Info size={14} aria-hidden="true" />
+        <span>{SAFETY_DISCLAIMER}</span>
+      </p>
     </div>
   );
 }

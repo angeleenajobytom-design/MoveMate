@@ -4,12 +4,15 @@ import './RepCountCard.css';
 
 export function RepCountCard({
   repCount = null,
+  correctRepCount = null,
   exerciseName = 'Squat Assessment',
   completedAt = null,
   overallScore = null,
   summary = '',
 }) {
   const hasRepData = repCount !== null && repCount !== undefined;
+  const hasCorrectRepData =
+    correctRepCount !== null && correctRepCount !== undefined;
 
   return (
     <section className="mm-card mm-card--elevated mm-rep-card">
@@ -48,6 +51,20 @@ export function RepCountCard({
             </span>
           </div>
         </div>
+
+        {hasCorrectRepData && (
+          <div className="mm-rep-stat">
+            <div className="mm-rep-stat__icon" aria-hidden="true">
+              <Repeat size={20} />
+            </div>
+            <div>
+              <span className="mm-rep-stat__label">Correct Reps</span>
+              <span className="mm-rep-stat__value mono-value">
+                {correctRepCount}
+              </span>
+            </div>
+          </div>
+        )}
 
         <div className="mm-rep-stat">
           <div className="mm-rep-stat__icon mm-rep-stat__icon--cyan" aria-hidden="true">
