@@ -70,6 +70,14 @@
   gap: 0.3rem;
 }
 
+.mm-rec-card__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cyan-accent);
+}
+
 .mm-rec-card__exercise-head {
   display: flex;
   align-items: center;
@@ -137,19 +145,36 @@
   margin-top: 0.05rem;
 }
 
+.mm-rec-card__cues-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.mm-rec-card__cues-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cyan-accent);
+}
+
 .mm-rec-card__cues {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  padding-top: 0.55rem;
-  border-top: 1px dashed var(--border-subtle);
 }
 
 .mm-rec-card__cues li {
   position: relative;
   padding-left: 0.95rem;
-  font-size: 0.82rem;
-  color: var(--text-muted);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
 }
 
 .mm-rec-card__cues li::before {

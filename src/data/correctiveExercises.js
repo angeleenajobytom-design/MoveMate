@@ -372,4 +372,4 @@ export const CORRECTIVE_EXERCISE_CATALOG = [
 ];
 
 export const SAFETY_DISCLAIMER =
-  'MoveMate provides educational movement-screening guidance and corrective exercise suggestions. It is not a medical diagnosis or clinical treatment plan—stop any drill if you feel sharp pain.';
+  'MoveMate provides preliminary movement-risk screening, not a medical diagnosis. It does not guarantee injury prevention. Consult a qualified healthcare professional if you experience pain or have concerns.';

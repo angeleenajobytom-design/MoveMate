@@ -5,30 +5,30 @@ const WORKFLOW_STEPS = [
   {
     step: '01',
     icon: Dumbbell,
-    title: 'Choose Movement Screen',
+    title: 'Choose Exercise Screen',
     description:
-      'Select an assessment such as the Bodyweight Squat and review camera framing and stance instructions.',
+      'Pick Squat, Bicep Curl, Lunge, or Push-Up and review clear camera framing setup tips.',
   },
   {
     step: '02',
     icon: Camera,
-    title: 'Capture Live Pose',
+    title: 'Record via Phone or Webcam',
     description:
-      'Your webcam feed streams to the MediaPipe pose-detection layer to map body landmarks in real time.',
+      'Stream live from your webcam or upload a clip recorded on your phone camera.',
   },
   {
     step: '03',
     icon: Cpu,
-    title: 'Analyse Biomechanics',
+    title: 'Spot Potential Risks',
     description:
-      'The movement-analysis engine measures joint angles, counts repetitions, and flags risky movement patterns.',
+      'AI-powered pose analysis tracks joint angles and form control to flag potential movement risks.',
   },
   {
     step: '04',
     icon: ClipboardList,
-    title: 'Get Corrective Guidance',
+    title: 'Follow Corrective Guidance',
     description:
-      'Review personalised corrective exercises and track your movement quality across future sessions.',
+      'Understand why issues matter and follow plain-language corrective exercises with sets, reps, and cues.',
   },
 ];
 
@@ -38,11 +38,11 @@ export function HowItWorksSection() {
       <div className="mm-how-it-works__head">
         <span className="mm-section-header__eyebrow">How MoveMate Works</span>
         <h2 className="mm-how-it-works__title">
-          Four Steps From Camera Frame to Corrective Action
+          Accessible Screening for Every Training Environment
         </h2>
         <p className="mm-how-it-works__subtitle">
-          Built with modular computer vision, biomechanical analysis, and
-          targeted exercise guidance.
+          Designed for students, athletes, gym-goers, and physiotherapists to
+          catch risky movement habits early and improve technique safely.
         </p>
       </div>
 

@@ -1,5 +1,6 @@
 import { Activity } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { SAFETY_DISCLAIMER } from '../../data/correctiveExercises';
 import './Footer.css';
 
 export function Footer() {
@@ -12,7 +13,7 @@ export function Footer() {
             <span>MoveMate</span>
           </span>
           <p className="mm-footer__copy">
-            AI-powered movement screening &amp; corrective exercise guidance.
+            AI-powered movement-risk screening &amp; corrective exercise guidance.
           </p>
         </div>
 
@@ -26,7 +27,7 @@ export function Footer() {
         </div>
 
         <p className="mm-footer__disclaimer">
-          Screening tool for movement quality awareness; not a medical diagnosis.
+          {SAFETY_DISCLAIMER}
         </p>
       </div>
     </footer>

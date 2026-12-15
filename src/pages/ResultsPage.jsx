@@ -140,7 +140,10 @@ export function ResultsPage({
 
       <ObservationList observations={observations} />
 
-      <IdentifiedIssuesList issues={identifiedIssues} />
+      <IdentifiedIssuesList
+        issues={identifiedIssues}
+        recommendations={recommendations}
+      />
 
       <RecommendationList recommendations={recommendations} />
     </div>

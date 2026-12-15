@@ -271,7 +271,10 @@ export function VideoAssessmentPage({
 
           <ObservationList observations={analysisResult.observations} />
 
-          <IdentifiedIssuesList issues={analysisResult.identifiedIssues} />
+          <IdentifiedIssuesList
+            issues={analysisResult.identifiedIssues}
+            recommendations={analysisResult.recommendations}
+          />
 
           <RecommendationList recommendations={analysisResult.recommendations} />
         </section>

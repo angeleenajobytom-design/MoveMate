@@ -221,6 +221,13 @@ export function adaptMovementAnalysisResult(rawResult, fallback = {}) {
     rawResult.reps ??
     null;
 
+  const correctRepCount =
+    rawResult.correctRepCount ??
+    rawResult.correct_rep_count ??
+    rawResult.correctReps ??
+    rawResult.correct_reps ??
+    null;
+
   const overallScore =
     rawResult.overallScore ??
     rawResult.overall_score ??
@@ -275,6 +282,7 @@ export function adaptMovementAnalysisResult(rawResult, fallback = {}) {
       rawResult.completed_at_iso ||
       new Date().toISOString(),
     repCount,
+    ...(correctRepCount !== null ? { correctRepCount } : {}),
     overallScore,
     summary: rawResult.summary || rawResult.overallSummary || rawResult.overall_summary || '',
     isIncomplete: Boolean(rawResult.isIncomplete ?? rawResult.is_incomplete),

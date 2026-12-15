@@ -1,4 +1,4 @@
-import { Dumbbell, Info, ListChecks, Sparkles } from 'lucide-react';
+import { CheckCircle2, Dumbbell, Info, ListChecks, Sparkles } from 'lucide-react';
 import { SAFETY_DISCLAIMER } from '../../data/correctiveExercises';
 import { EmptyState } from '../common/EmptyState';
 import { StatusBadge } from '../common/StatusBadge';
@@ -9,10 +9,10 @@ import './RecommendationList.css';
  * ------------------
  * Displays personalised corrective feedback cards:
  * - Detected movement issue & body region
- * - Plain-language explanation of the issue
- * - Recommended corrective exercise
- * - Short step-by-step instructions
- * - Suggested sets & repetitions
+ * - Plain-language explanation of why the pattern matters
+ * - Recommended corrective exercise name
+ * - Clear sets & repetitions
+ * - Step-by-step instructions and form cues
  */
 export function RecommendationList({ recommendations = [] }) {
   return (
@@ -42,6 +42,10 @@ export function RecommendationList({ recommendations = [] }) {
                   ? rec.cues
                   : [];
 
+              const volumeLabel =
+                rec.dosage ||
+                (rec.sets && rec.reps ? `${rec.sets} sets × ${rec.reps}` : '');
+
               return (
                 <article key={rec.id || rec.title} className="mm-card mm-rec-card">
                   <div className="mm-rec-card__top">
@@ -55,9 +59,9 @@ export function RecommendationList({ recommendations = [] }) {
                       )}
                     </div>
 
-                    {rec.dosage && (
-                      <span className="mm-rec-card__dosage mono-value">
-                        {rec.dosage}
+                    {volumeLabel && (
+                      <span className="mm-rec-card__dosage mono-value" title="Suggested sets and repetitions">
+                        Sets &amp; Reps: {volumeLabel}
                       </span>
                     )}
                   </div>
@@ -65,10 +69,11 @@ export function RecommendationList({ recommendations = [] }) {
                   {rec.targetIssue && (
                     <div className="mm-rec-card__issue-box">
                       <span className="mm-rec-card__issue-label">
-                        Detected Issue: <strong>{rec.targetIssue}</strong>
+                        Addresses Issue: <strong>{rec.targetIssue}</strong>
                       </span>
                       {(rec.issueExplanation || rec.issueDescription) && (
                         <p className="mm-rec-card__issue-why">
+                          <strong>Why it helps:</strong>{' '}
                           {rec.issueExplanation || rec.issueDescription}
                         </p>
                       )}
@@ -76,6 +81,7 @@ export function RecommendationList({ recommendations = [] }) {
                   )}
 
                   <div className="mm-rec-card__exercise">
+                    <span className="mm-rec-card__eyebrow">Recommended Exercise</span>
                     <div className="mm-rec-card__exercise-head">
                       <Dumbbell size={16} aria-hidden="true" />
                       <h3 className="mm-rec-card__title">{rec.title}</h3>
@@ -89,7 +95,7 @@ export function RecommendationList({ recommendations = [] }) {
                     <div className="mm-rec-card__instructions-wrap">
                       <span className="mm-rec-card__instructions-label">
                         <ListChecks size={14} aria-hidden="true" />
-                        <span>How to Perform</span>
+                        <span>Step-by-Step Instructions</span>
                       </span>
                       <ol className="mm-rec-card__steps">
                         {steps.map((step, index) => (
@@ -105,11 +111,17 @@ export function RecommendationList({ recommendations = [] }) {
                   )}
 
                   {rec.cues?.length > 0 && rec.instructions?.length > 0 && (
-                    <ul className="mm-rec-card__cues" aria-label="Coaching cues">
-                      {rec.cues.map((cue) => (
-                        <li key={cue}>{cue}</li>
-                      ))}
-                    </ul>
+                    <div className="mm-rec-card__cues-wrap">
+                      <span className="mm-rec-card__cues-label">
+                        <CheckCircle2 size={14} aria-hidden="true" />
+                        <span>Key Form Cues</span>
+                      </span>
+                      <ul className="mm-rec-card__cues" aria-label="Form cues">
+                        {rec.cues.map((cue) => (
+                          <li key={cue}>{cue}</li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
                 </article>
               );
